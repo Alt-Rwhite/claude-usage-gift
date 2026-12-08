@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude Usage Stick Gift</title>
-<meta name="claude:search" content="A Merry Christmas gift card and beginner setup guide for the Claude Usage Stick, a tiny LILYGO T-Display-S3 screen that shows Claude Code rate-limit usage. It walks through flashing the firmware in a browser, joining Wi-Fi, entering a token and PIN, and daily use of the buttons and screens. Festive evergreen and cranberry design with an illustrated gift-wrapped device.">
+<meta name="claude:search" content="A Merry Christmas gift card and beginner setup guide for the Claude Usage Stick, a tiny LILYGO T-Display-S3 screen that shows Claude Code rate-limit usage. It walks through flashing the firmware in a browser, joining Wi-Fi, entering a token and PIN, and daily use of the buttons and screens. Festive evergreen and cranberry design with an illustrated gift-wrapped device and falling snowflakes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -65,9 +65,14 @@ td:first-child{white-space:nowrap;font-weight:600}
 .muted{color:var(--soft);font-size:15px}
 @media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.card{padding-bottom:0}.fig{max-width:520px;width:100%;margin:0 auto}}
 @media(max-width:600px){body{font-size:16px}.steps>li{grid-template-columns:40px minmax(0,1fr);gap:12px}.steps>li::before{width:36px;height:36px;font-size:20px;line-height:36px}table{font-size:14px}th,td{padding:8px 4px}td:first-child{white-space:normal}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+#snow span{position:absolute;top:-40px;color:light-dark(#9fc3dc,#ffffff);text-shadow:0 0 2px light-dark(rgba(15,61,46,.25),rgba(255,255,255,.4));animation:snow linear infinite;will-change:transform}
+@keyframes snow{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(18px,25vh) rotate(90deg)}50%{transform:translate(-14px,50vh) rotate(180deg)}75%{transform:translate(16px,75vh) rotate(270deg)}100%{transform:translate(0,calc(100vh + 60px)) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
 </style>
 </head>
 <body>
+<div id="snow" aria-hidden="true"></div>
 
 <header class="band hero">
   <div class="wrap">
@@ -266,6 +271,11 @@ ${bar(326,'7-day',68,'#ff6b7d','resets in 3d 6h')}
 <path d="M408 132 C380 140 340 140 310 150" fill="none" stroke="#e8b84a" stroke-width="2"/>
 <text x="0" y="0" transform="translate(424 132) rotate(-21)" font-family="DM Serif Display,serif" font-size="17" fill="#0f3d2e">For you</text>
 `;
+}
+{
+const box=document.getElementById('snow');let sd=11;const r=()=>(sd=sd*16807%2147483647)/2147483647;
+const n=innerWidth<600?28:55;
+box.innerHTML=Array.from({length:n},()=>{const sz=(10+r()*16).toFixed(0),l=(r()*100).toFixed(1),d=(9+r()*12).toFixed(1),dl=(-r()*20).toFixed(1),o=(.5+r()*.5).toFixed(2);return `<span style="left:${l}%;font-size:${sz}px;opacity:${o};animation-duration:${d}s;animation-delay:${dl}s">\u2744\uFE0E</span>`}).join('');
 }
 </script>
 </body>
