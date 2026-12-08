@@ -68,7 +68,8 @@ td:first-child{white-space:nowrap;font-weight:600}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
 #snow span{position:absolute;top:-40px;color:light-dark(#9fc3dc,#ffffff);text-shadow:0 0 2px light-dark(rgba(15,61,46,.25),rgba(255,255,255,.4));animation:snow linear infinite;will-change:transform}
 @keyframes snow{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(18px,25vh) rotate(90deg)}50%{transform:translate(-14px,50vh) rotate(180deg)}75%{transform:translate(16px,75vh) rotate(270deg)}100%{transform:translate(0,calc(100vh + 60px)) rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#snow{display:none}}
+@media(prefers-reduced-motion:reduce){#snow span{animation-name:snowcalm;animation-duration:30s!important}}
+@keyframes snowcalm{from{transform:translateY(0)}to{transform:translateY(calc(100vh + 60px))}}
 </style>
 </head>
 <body>
@@ -274,7 +275,7 @@ ${bar(326,'7-day',68,'#ff6b7d','resets in 3d 6h')}
 }
 {
 const box=document.getElementById('snow');let sd=11;const r=()=>(sd=sd*16807%2147483647)/2147483647;
-const n=innerWidth<600?28:55;
+const n=innerWidth<600?40:55;
 box.innerHTML=Array.from({length:n},()=>{const sz=(10+r()*16).toFixed(0),l=(r()*100).toFixed(1),d=(9+r()*12).toFixed(1),dl=(-r()*20).toFixed(1),o=(.5+r()*.5).toFixed(2);return `<span style="left:${l}%;font-size:${sz}px;opacity:${o};animation-duration:${d}s;animation-delay:${dl}s">\u2744\uFE0E</span>`}).join('');
 }
 </script>
