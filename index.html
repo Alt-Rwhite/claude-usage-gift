@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Usage Stick Gift</title>
+<meta name="claude:search" content="A Merry Christmas gift card and beginner setup guide for the Claude Usage Stick, a tiny LILYGO T-Display-S3 screen that shows Claude Code rate-limit usage. It walks through flashing the firmware in a browser, joining Wi-Fi, entering a token and PIN, and daily use of the buttons and screens. Festive evergreen and cranberry design with an illustrated gift-wrapped device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm holiday gift card that turns into a calm, clear how-to
+   IDEA a gift tag tied to the present, then the folded instruction sheet tucked inside the box
+   PICTURE the little stick itself, wrapped in a cranberry ribbon, its screen glowing with usage bars, snow falling on pine green
+   COLOUR pine green ground, cranberry ribbon, warm gold for highlights; white paper below
+   TYPE DM Serif Display for the greeting and headings, Figtree for text
+   LAYOUT laptop: greeting over the wrapped stick on a full-width green band, then steps in one column with a side rail of tips; phone: greeting, picture, steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1613);--ink:light-dark(#15211c,#ecf1ed);--soft:light-dark(#4a5a53,#a9b8b0);--pine:#0f3d2e;--pine2:#0a2c21;--berry:light-dark(#b3122b,#ff5a6e);--gold:#e8b84a;--panel:light-dark(#f3f7f4,#14211c);--edge:light-dark(#d5e0d9,#24352e);--warn:light-dark(#fff4f4,#2a1418);--warnEdge:light-dark(#f1c2c9,#5b2630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,7vw,80px)}
+h2{font-size:clamp(32px,4vw,44px);margin-bottom:16px}
+h3{font-size:24px;margin-bottom:6px}
+p{margin:0 0 12px}
+a{color:var(--berry)}
+code{font:15px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.hero{background:var(--pine);color:#f4f1e8;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.card{padding-bottom:clamp(28px,4vw,64px)}
+.card p{font-size:19px;max-width:34em;color:#dfe8e1}
+.card .sign{font-family:"DM Serif Display",Georgia,serif;font-size:26px;color:var(--gold);margin-top:18px}
+.fig{position:relative;aspect-ratio:6/5;align-self:end}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.flake{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-30px)}to{transform:translateY(520px)}}
+@media(prefers-reduced-motion:reduce){.flake{animation:none}}
+.nav{display:flex;gap:6px 18px;overflow-x:auto;border-bottom:1px solid var(--edge);padding-block:12px}
+.nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:10px 2px}
+.nav a:hover{color:var(--berry)}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px;padding:0;margin:0;list-style:none}
+.need li{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:14px 16px}
+.need b{display:block}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--edge)}
+.steps>li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--berry);color:#fff;font:26px/48px "DM Serif Display",Georgia,serif;text-align:center}
+.tip{background:var(--panel);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0 0;font-size:16px}
+.tip b{color:var(--ink)}
+.warn{background:var(--warn);border:1px solid var(--warnEdge);border-radius:12px;padding:16px 18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(20em,1fr));gap:clamp(20px,4vw,48px)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--edge);vertical-align:top}
+th{font-weight:700}
+td:first-child{white-space:nowrap;font-weight:600}
+.fix dt{font-weight:700;margin-top:14px}
+.fix dd{margin:4px 0 0;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.links a{display:inline-block;padding:11px 16px;border:1px solid var(--edge);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);background:var(--panel)}
+.links a:hover{border-color:var(--berry)}
+.foot{background:var(--pine);color:#dfe8e1;text-align:center}
+.foot p{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(26px,3.5vw,36px);margin:0;color:#f4f1e8}
+.muted{color:var(--soft);font-size:15px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.card{padding-bottom:0}.fig{max-width:520px;width:100%;margin:0 auto}}
+@media(max-width:600px){body{font-size:16px}.steps>li{grid-template-columns:40px minmax(0,1fr);gap:12px}.steps>li::before{width:36px;height:36px;font-size:20px;line-height:36px}table{font-size:14px}th,td{padding:8px 4px}td:first-child{white-space:normal}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="card">
+      <h1>Merry Christmas!</h1>
+      <p style="margin-top:20px">Inside this box is a small screen with one job: keeping an eye on your Claude usage so you don't have to. It sits on your desk and shows how much of your 5-hour and 7-day limits you've used, plus a countdown to when each one resets.</p>
+      <p>Thank you for a great year. May your limits reset right when you need them, and may the season bring you rest, good food and the people you love.</p>
+      <div class="sign">Happy holidays and a bright New Year</div>
+    </div>
+    <div class="fig" aria-hidden="true"><svg id="art" viewBox="0 0 600 500" preserveAspectRatio="xMidYMax meet"></svg></div>
+  </div>
+</header>
+
+<nav class="band nav" style="padding-block:4px" aria-label="Sections">
+  <div class="wrap" style="display:flex;gap:6px 22px;flex-wrap:wrap">
+    <a href="#need">What you need</a><a href="#setup">Set it up</a><a href="#use">Daily use</a><a href="#fix">If something's off</a><a href="#safe">Keep it safe</a><a href="#links">Links</a>
+  </div>
+</nav>
+
+<main>
+<section class="band" id="need">
+  <div class="wrap">
+    <h2>What you need</h2>
+    <p>Setup takes about 15 minutes. Gather these first.</p>
+    <ul class="need">
+      <li><b>The stick and its cable</b>A LILYGO T-Display-S3 with a USB-A to USB-C data cable. Use the cable in the box; many phone-charging cables can't carry data.</li>
+      <li><b>A computer with Chrome, Edge or Opera</b>Firefox 151 or newer also works. Safari and phone browsers can't flash the board.</li>
+      <li><b>Claude Code on a paid plan</b>Signed in on your own account, so you can make your own token.</li>
+      <li><b>Your home Wi-Fi name and password</b>It must be your main 2.4 GHz network, not the guest network. The stick can't see 5 GHz.</li>
+      <li><b>A 4-digit PIN</b>Pick one you'll remember. It is never stored anywhere, so there's no way to recover it.</li>
+      <li><b>A phone or laptop with Wi-Fi</b>To join the stick's own setup network for a minute.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="setup" style="padding-top:0">
+  <div class="wrap">
+    <h2>Set it up</h2>
+    <ol class="steps">
+      <li><div>
+        <h3>Make your token</h3>
+        <p>Open a terminal and run <code>claude setup-token</code>. Follow the sign-in, then copy the token it prints.</p>
+        <div class="tip"><b>Treat it like a password.</b> Don't paste it into a chat, an email or a shared note. Keep it on your clipboard or in your password manager until step 6.</div>
+      </div></li>
+      <li><div>
+        <h3>Open the web flasher</h3>
+        <p>In Chrome, Edge or Opera, go to <a href="https://oauramos.github.io/claude-usage-stick/">oauramos.github.io/claude-usage-stick</a>.</p>
+      </div></li>
+      <li><div>
+        <h3>Plug in and flash</h3>
+        <p>Connect the stick with the data cable. Choose <b>LilyGo T-Display S3</b> (not the AMOLED version), click <b>Flash</b>, pick the port when asked, and wait for it to finish.</p>
+        <div class="tip"><b>Not detected?</b> Unplug it, hold the <b>BOOT</b> button, plug it back in while still holding, then let go and try again. If that fails, try another cable.</div>
+      </div></li>
+      <li><div>
+        <h3>Join the stick's setup Wi-Fi</h3>
+        <p>After flashing, the screen shows a network called <b>ClaudeMonitor-XXXX</b> and its password. Join it from your phone or laptop.</p>
+        <div class="tip"><b>Easiest from the laptop.</b> Your token is already on its clipboard, so pasting it in step 6 is simple.</div>
+      </div></li>
+      <li><div>
+        <h3>Open the setup page</h3>
+        <p>In a browser on that device, go to <a href="http://192.168.4.1">http://192.168.4.1</a>. Type the <code>http://</code> part; some browsers try https and fail.</p>
+      </div></li>
+      <li><div>
+        <h3>Enter your details and save</h3>
+        <p>Fill in your Wi-Fi name and password, paste your token, and choose your PIN. Tap <b>Save &amp; Reboot</b>.</p>
+        <div class="tip"><b>Use your main home Wi-Fi, never the guest network.</b> Guest networks (Eero's included) keep devices apart, so the stick connects but its settings page won't load from your computer or phone.</div>
+      </div></li>
+      <li><div>
+        <h3>Unlock with your PIN</h3>
+        <p>Every time it powers on, the stick asks for your PIN. Press <b>A (BOOT)</b> to change the digit and <b>B (KEY)</b> to confirm it, four times.</p>
+        <p>Or unlock from a browser. The stick's address is shown in the orange bar at the top of its screen. Type it with <code>http://</code> in front, for example <code>http://192.168.1.57</code>.</p>
+        <div class="tip"><b>Skip the .local address on Windows and Android.</b> <code>http://claude-usage-stick.local</code> often doesn't work there. The IP in the orange bar always does, as long as you're on the same Wi-Fi.</div>
+      </div></li>
+      <li><div>
+        <h3>Set your time zone</h3>
+        <p>On the stick's settings page, open <b>Display &amp; refresh</b> and set your GMT offset. It's a fixed offset, so change it when daylight saving starts and ends. US Eastern, for example, is GMT-5 in winter and GMT-4 in summer.</p>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="use" style="background:var(--panel)">
+  <div class="wrap two">
+    <div>
+      <h2>Daily use</h2>
+      <div class="scroll">
+      <table>
+        <thead><tr><th>Do this</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>Tap A</td><td>Next screen: dashboard, 7-day chart, news, clock</td></tr>
+          <tr><td>Hold A for 0.6 s</td><td>Flip the screen upside down</td></tr>
+          <tr><td>Tap B</td><td>Cycle brightness</td></tr>
+          <tr><td>Press A and B together</td><td>Refresh usage now</td></tr>
+          <tr><td>Hold A and B while powering on</td><td>Factory reset (erases Wi-Fi, token and PIN)</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+    <div>
+      <h2>Make it a desk clock</h2>
+      <p>There's a built-in clock screen. On the settings page, under <b>Screens</b>, choose <b>Clock</b> to keep it on the time, or <b>Carousel</b> to rotate through usage, the 7-day chart, news and the clock.</p>
+      <p>The dashboard shows two bars: your 5-hour window and your 7-day window, each with a countdown to its reset. When a bar is nearly full, it's a good time for a coffee.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fix">
+  <div class="wrap">
+    <h2>If something's off</h2>
+    <dl class="fix">
+      <dt>The flasher can't find the board</dt>
+      <dd>Hold BOOT while plugging it in. Swap to the data cable from the box. Make sure you're in Chrome, Edge or Opera on a computer.</dd>
+      <dt>The setup page or settings page won't load</dt>
+      <dd>Check you're on your main home Wi-Fi, not the guest network. Use the IP from the orange bar with <code>http://</code>, not the .local address.</dd>
+      <dt>The stick won't join Wi-Fi</dt>
+      <dd>Make sure it's a 2.4 GHz network. If your router combines 2.4 and 5 GHz under one name, that's usually fine; a 5 GHz-only network won't work.</dd>
+      <dt>The clock is an hour off</dt>
+      <dd>Daylight saving changed. Adjust the GMT offset under Display &amp; refresh.</dd>
+      <dt>Forgot the PIN, or want to start over</dt>
+      <dd>Hold A and B while powering on to factory reset, then repeat steps 4 to 8. Have your token handy, or make a new one with step 1.</dd>
+    </dl>
+    <p class="muted" style="margin-top:16px">More fixes are on the <a href="https://github.com/oauramos/claude-usage-stick/wiki/Troubleshooting">troubleshooting page</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="safe" style="padding-top:0">
+  <div class="wrap warn">
+    <h2>Keep it safe</h2>
+    <p>The stick holds a Claude login token, encrypted with your PIN. After 10 wrong PIN tries it wipes itself.</p>
+    <p><b>Use only your own token, and never share it.</b> Each person sets up their own stick with their own account.</p>
+    <p style="margin:0"><b>Using a work Claude account?</b> Check with your IT or security team before setting it up. A work token on a personal device is their call.</p>
+  </div>
+</section>
+
+<section class="band" id="links" style="padding-top:0">
+  <div class="wrap">
+    <h2>Links</h2>
+    <ul class="links">
+      <li><a href="https://oauramos.github.io/claude-usage-stick/">Web flasher</a></li>
+      <li><a href="https://github.com/oauramos/claude-usage-stick/wiki/Setup-and-Daily-Use">Setup and daily use</a></li>
+      <li><a href="https://github.com/oauramos/claude-usage-stick/wiki/Flashing">Flashing</a></li>
+      <li><a href="https://github.com/oauramos/claude-usage-stick/wiki/LilyGo-T-Display-S3">Board guide</a></li>
+      <li><a href="https://github.com/oauramos/claude-usage-stick/wiki/Troubleshooting">Troubleshooting</a></li>
+      <li><a href="https://github.com/oauramos/claude-usage-stick">Project on GitHub</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <p>Merry Christmas, and happy building.</p>
+</footer>
+
+<script>
+{
+const s=document.getElementById('art');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const flakes=Array.from({length:34},()=>{const x=(rnd()*600).toFixed(0),y=(rnd()*-480).toFixed(0),r=(1.5+rnd()*3).toFixed(1),d=(7+rnd()*9).toFixed(1),dl=(-rnd()*16).toFixed(1),o=(.45+rnd()*.5).toFixed(2);return `<circle class="flake" cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="${o}" style="animation-duration:${d}s;animation-delay:${dl}s"/>`}).join('');
+const bar=(y,label,pct,col,reset)=>`<text x="186" y="${y}" font-family="Figtree,sans-serif" font-size="15" font-weight="700" fill="#e9efe9">${label}</text><text x="414" y="${y}" text-anchor="end" font-family="Figtree,sans-serif" font-size="15" font-weight="700" fill="${col}">${pct}%</text><rect x="186" y="${y+8}" width="228" height="14" rx="7" fill="#26332d"/><rect x="186" y="${y+8}" width="${228*pct/100}" height="14" rx="7" fill="${col}"/><text x="186" y="${y+40}" font-family="Figtree,sans-serif" font-size="12" fill="#9fb2a8">${reset}</text>`;
+s.innerHTML=`
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f3d2e"/><stop offset="1" stop-color="#0b3326"/></linearGradient>
+<linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f3d"/><stop offset="1" stop-color="#1b1e1d"/></linearGradient>
+<linearGradient id="rib" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4243d"/><stop offset="1" stop-color="#9c0f24"/></linearGradient>
+<g id="tree"><path d="M0-90 L34 -20 L18 -20 L44 30 L-44 30 L-18 -20 L-34 -20Z" fill="#164d3a"/><path d="M0-90 L34 -20 L18 -20 L44 30 L0 30Z" fill="#12432f"/><rect x="-6" y="30" width="12" height="14" fill="#0a2c21"/></g>
+</defs>
+<rect width="600" height="500" fill="url(#sky)"/>
+<use href="#tree" transform="translate(56 380) scale(.9)" opacity=".7"/>
+<use href="#tree" transform="translate(548 360) scale(1.15)" opacity=".8"/>
+<use href="#tree" transform="translate(500 400) scale(.7)" opacity=".6"/>
+${flakes}
+<path d="M0 430 Q150 405 300 425 T600 420 V500 H0Z" fill="#e9efe9"/>
+<path d="M0 450 Q200 435 360 452 T600 446 V500 H0Z" fill="#cfdcd4"/>
+<ellipse cx="300" cy="436" rx="220" ry="16" fill="#0a2c21" opacity=".35"/>
+<rect x="110" y="170" width="380" height="250" rx="34" fill="url(#case)"/>
+<rect x="110" y="170" width="380" height="8" rx="4" fill="#5a605d" opacity=".7"/>
+<rect x="150" y="200" width="300" height="190" rx="10" fill="#0c120f"/>
+<rect x="160" y="210" width="280" height="170" rx="4" fill="#121a16"/>
+<rect x="160" y="210" width="280" height="26" rx="4" fill="#d97a2b"/>
+<text x="172" y="228" font-family="Figtree,sans-serif" font-size="13" font-weight="700" fill="#1b1008">Claude usage</text>
+<text x="428" y="228" text-anchor="end" font-family="Figtree,sans-serif" font-size="12" fill="#1b1008">192.168.1.57</text>
+${bar(262,'5-hour',42,'#e8b84a','resets in 2h 14m')}
+${bar(326,'7-day',68,'#ff6b7d','resets in 3d 6h')}
+<circle cx="474" cy="250" r="7" fill="#2a2f2d"/><circle cx="474" cy="340" r="7" fill="#2a2f2d"/>
+<rect x="90" y="280" width="20" height="34" rx="4" fill="#8d9592"/>
+<rect x="282" y="140" width="36" height="290" fill="url(#rib)"/>
+<rect x="282" y="140" width="8" height="290" fill="#ff4a62" opacity=".45"/>
+<path d="M300 150 C250 90 200 120 230 160 C245 180 280 165 300 150Z" fill="#c8102e"/>
+<path d="M300 150 C350 90 400 120 370 160 C355 180 320 165 300 150Z" fill="#a80d26"/>
+<path d="M300 150 C268 112 240 128 252 150" fill="none" stroke="#ff7083" stroke-width="3" opacity=".6"/>
+<path d="M296 158 L262 214 L276 212 L282 226 L304 160Z" fill="#9c0f24"/>
+<path d="M304 158 L338 214 L324 212 L318 226 L296 160Z" fill="#b3122b"/>
+<circle cx="300" cy="152" r="14" fill="#d4243d"/>
+<path d="M398 120 L470 92 L488 132 L416 160Z" fill="#f4f1e8"/>
+<circle cx="408" cy="132" r="4" fill="#0f3d2e"/>
+<path d="M408 132 C380 140 340 140 310 150" fill="none" stroke="#e8b84a" stroke-width="2"/>
+<text x="0" y="0" transform="translate(424 132) rotate(-21)" font-family="DM Serif Display,serif" font-size="17" fill="#0f3d2e">For you</text>
+`;
+}
+</script>
+</body>
+</html>
